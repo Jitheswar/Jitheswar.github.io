@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jitheswar · ML and systems</title>
-<meta name="description" content="Jitheswar builds ML and systems with results someone else can check: a privacy browser on Chromium, an optimizing compiler, medical imaging models, and merged fixes in Zephyr RTOS.">
+<meta name="description" content="Jitheswar builds ML and systems with results someone else can check: an Xbox Series game running natively on Linux, anonymous communities over Tor, a Kaggle silver medal in knee MRI, and merged fixes in Zephyr RTOS.">
 <meta property="og:title" content="Jitheswar · ML and systems">
-<meta property="og:description" content="Results someone else can check. Browsers, compilers, agents and models, with the numbers and the failures written down.">
+<meta property="og:description" content="Results someone else can check. Game ports, anonymous communities, compilers and models, with the numbers and the failures written down.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#efefec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
@@ -20,7 +20,7 @@
 
 <header class="top">
   <a class="me" href="#intro">Jitheswar</a>
-  <span class="count" aria-hidden="true"><b id="cur">00</b> / <span id="tot">09</span></span>
+  <span class="count" aria-hidden="true"><b id="cur">00</b> / <span id="tot">11</span></span>
   <nav>
     <a href="https://github.com/Jitheswar">GitHub</a>
     <a href="#contact">Contact</a>
@@ -35,69 +35,53 @@
   <div class="c">
     <p class="k r">Hyderabad, India · B.Tech CSE, KL University, class of 2028</p>
     <h1 class="r">ML and systems, with results someone else can check.</h1>
-    <p class="b r">I patch browsers, write compilers and train models. Each project here links to its source, its numbers, and the notes on what didn't work.</p>
-    <p class="cue r"><span class="arrow" aria-hidden="true"></span>Seven projects, then upstream work · drag the model to turn it</p>
+    <p class="b r">I port games to Linux, build anonymous communities, patch browsers and train models. Each project here links to its source, its numbers, and the notes on what didn't work.</p>
+    <p class="cue r"><span class="arrow" aria-hidden="true"></span>Nine projects, then upstream work · drag the model to turn it</p>
   </div>
 </section>
 
-<section class="s" id="jithubrowser" data-name="JithuBrowser">
+<section class="s" id="vispot" data-name="VIspot">
   <div class="c">
-    <p class="k r"><span class="n">01</span>Privacy · Chromium, C++</p>
-    <h2 class="r">JithuBrowser</h2>
-    <p class="lead r">A browser where pages can't watch what you do.</p>
-    <p class="b r">23 patches on official Chromium. Sites can't see tab switches, window focus, what you searched for in the page, your typing rhythm or your GPU name. Chrome-only sites and Web Store extensions keep working.</p>
+    <p class="k r"><span class="n">01</span>Game porting · Rust, Vulkan</p>
+    <h2 class="r">VIspot</h2>
+    <p class="lead r">An Xbox Series game running natively on Linux, with no CPU emulation.</p>
+    <p class="b r">The Xbox Series CPU is x86-64, so the game's own code runs as it is. VIspot supplies what a PC lacks: its own Xbox system libraries for memory, DirectStorage, input and audio, D3D12 to Vulkan through vkd3d-proton, and its own translator from RDNA2 GPU code to SPIR-V. It runs offline against a read-only, legally dumped copy of a game I own.</p>
     <dl class="st r">
-      <div><dt>35 / 35</dt><dd>privacy tests passed on Linux</dd></div>
-      <div><dt>31</dt><dd>of those fail on stock Chrome</dd></div>
-      <div><dt>5</dt><dd>distros with verified installs</dd></div>
+      <div><dt>30 fps</dt><dd>boot, intro and menus with a correct picture</dd></div>
+      <div><dt>1st</dt><dd>story cutscene reached on an RTX 3050 laptop</dd></div>
+      <div><dt>0</dt><dd>game files in the repository</dd></div>
     </dl>
-    <p class="cv r"><span>Not yet</span>The Windows installer is cross-compiled and has never run on real Windows.</p>
-    <p class="ln r"><a href="https://github.com/Jitheswar/JithuBrowser">Source</a><a href="https://github.com/Jitheswar/JithuBrowser/releases">Releases</a></p>
+    <p class="cv r"><span>Not yet</span>Not playable. The first cutscene stalls the GPU in most runs and renders dark while some shaders are untranslated, and the open world hasn't been reached.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/VIspot">Source</a></p>
   </div>
 </section>
 
-<section class="s" id="nexcc" data-name="NexCC">
+<section class="s" id="agora" data-name="Agora">
   <div class="c">
-    <p class="k r"><span class="n">02</span>Compiler · JavaScript · with N. Rithvik Sai</p>
-    <h2 class="r">NexCC</h2>
-    <p class="lead r">An optimizing compiler where no stage is hidden.</p>
-    <p class="b r">A C-subset compiler you can watch work: regex to minimized DFA, LL(1) and four LR-family parser tables, SSA with φ placement, constant propagation, value numbering and loop-invariant code motion, then graph-coloring register allocation down to RV32IM. The bytecode VM tracks use-after-free and steps backwards.</p>
+    <p class="k r"><span class="n">02</span>Privacy · Rust, Nostr, Tor</p>
+    <h2 class="r">Agora</h2>
+    <p class="lead r">Reddit-style communities where nobody, not even the people running the servers, knows who you are.</p>
+    <p class="b r">Your identity is a key that stays on your device: no email, no phone number, no sign-up. Posts are signed Nostr events served by several independent relays, and the client fails over between them. Every connection goes through Tor, built in with Arti, and uploaded media is stripped of metadata in a sandboxed worker.</p>
     <dl class="st r">
-      <div><dt>5</dt><dd>optimizer passes, each with a diff you can scrub</dd></div>
-      <div><dt>RV32IM</dt><dd>RISC-V backend, assembly and binary</dd></div>
-      <div><dt>17</dt><dd>end-to-end tests</dd></div>
+      <div><dt>v0.3.0</dt><dd>with signed Linux x86-64 builds</dd></div>
+      <div><dt>3 of 5</dt><dd>recovery pieces bring an identity back</dd></div>
+      <div><dt>4</dt><dd>ways in: browser UI, desktop app, CLI and a C library</dd></div>
     </dl>
-    <p class="cv r"><span>Scope</span>It compiles a bounded subset of C, not C.</p>
-    <p class="ln r"><a href="https://github.com/Jitheswar/nexcc">Source</a></p>
-  </div>
-</section>
-
-<section class="s" id="craftie" data-name="Craftie">
-  <div class="c">
-    <p class="k r"><span class="n">03</span>LLM agent · TypeScript</p>
-    <h2 class="r">Craftie</h2>
-    <p class="lead r">An AI coworker that joins your Minecraft world as a second player.</p>
-    <p class="b r">Ask in chat for a house, twenty iron or a set of armor and it plans the whole chain itself: which tool comes first, where to mine, what to smelt. Between jobs it follows you, defends you, recovers your items when you die, and remembers what you did together across sessions.</p>
-    <dl class="st r">
-      <div><dt>4</dt><dd>Crafties can split one build between them</dd></div>
-      <div><dt>2</dt><dd>schematic formats it builds from</dd></div>
-      <div><dt>0</dt><dd>of your own blocks broken while getting unstuck</dd></div>
-    </dl>
-    <p class="cv r"><span>Scope</span>Built and tested on Linux. A fan project, not affiliated with Mojang or Microsoft.</p>
-    <p class="ln r"><a href="https://github.com/Jitheswar/craftie">Source</a></p>
+    <p class="cv r"><span>Not yet</span>Early software with no phone app. It hides your network address and metadata, not your writing style.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/agora">Source</a><a href="https://github.com/Jitheswar/agora/releases">Releases</a></p>
   </div>
 </section>
 
 <section class="s" id="rsna" data-name="RSNA knee MRI">
   <div class="c">
-    <p class="k r"><span class="n">04</span>Medical imaging · PyTorch · Team Elyra</p>
+    <p class="k r"><span class="n">03</span>Medical imaging · PyTorch · Team Elyra</p>
     <h2 class="r">RSNA knee MRI</h2>
     <p class="lead r">Twelve findings, 4,407 studies, and only 58 reference labels.</p>
-    <p class="b r">Our entry for the RSNA 2026 Kaggle competition. Reports came in about nine languages and often disagreed with the radiologist panel, so we graded them with LLMs, calibrated the grades against the 58 labelled studies, and trained a multi-series 2.5D ConvNeXt on the result.</p>
+    <p class="b r">Our entry for the RSNA 2026 Kaggle competition. Reports came in about nine languages and often disagreed with the radiologist panel, so we graded them with LLMs, calibrated the grades against the 58 labelled studies, and trained a multi-series 2.5D ConvNeXt on the result, starting from a 0.943 public baseline.</p>
     <dl class="st r">
+      <div><dt>245th</dt><dd>of 6,299 on the final board, a Kaggle silver medal</dd></div>
       <div><dt>0.958</dt><dd>public leaderboard AUC, blended with two credited public pipelines</dd></div>
       <div><dt>0.951</dt><dd>our own models alone</dd></div>
-      <div><dt>0.943</dt><dd>the public baseline we started from</dd></div>
     </dl>
     <p class="cv r"><span>Didn't help</span>A second self-training round, mirror augmentation, an AUC-margin loss. Gains flattened after about six models.</p>
     <p class="ln r"><a href="https://github.com/Jitheswar/RSNA">Source</a><a href="https://huggingface.co/Jitheswar/rsna-knee-v2-r6distilled">Models</a></p>
@@ -106,7 +90,7 @@
 
 <section class="s" id="dr" data-name="DR screening">
   <div class="c">
-    <p class="k r"><span class="n">05</span>Explainable AI · MATLAB · SIH 2026</p>
+    <p class="k r"><span class="n">04</span>Explainable AI · MATLAB · SIH 2026</p>
     <h2 class="r">Retinopathy screening</h2>
     <p class="lead r">A screening aid that checks its own explanation.</p>
     <p class="b r">A photo of the back of the eye goes in, and clear, refer or escalate to a human comes out. The model's heatmap is compared with lesion evidence from two independent detectors. When they disagree, or the image is poor, the case goes to a person.</p>
@@ -122,7 +106,7 @@
 
 <section class="s" id="onepass" data-name="onepass-zsc">
   <div class="c">
-    <p class="k r"><span class="n">06</span>NLP · PyTorch · Team project</p>
+    <p class="k r"><span class="n">05</span>NLP · PyTorch · Team project</p>
     <h2 class="r">onepass-zsc</h2>
     <p class="lead r">Zero-shot classification for any number of labels in one forward pass.</p>
     <p class="b r">The usual approach runs the model once per label, so 77 labels cost 77 passes. onepass packs every label into one sequence behind a block attention mask: labels can't see each other and the text is encoded once. Probabilities are calibrated on datasets the benchmark never touches.</p>
@@ -136,40 +120,91 @@
   </div>
 </section>
 
-<section class="s" id="spend" data-name="Spend policy">
+<section class="s" id="ayur" data-name="Ayur-Ai">
   <div class="c">
-    <p class="k r"><span class="n">07</span>Agent payments · FastAPI, Algorand</p>
-    <h2 class="r">Agent spend policy engine</h2>
-    <p class="lead r">Decides whether an AI agent may pay, before any money moves.</p>
-    <p class="b r">Approved payments settle for real over x402 on Algorand testnet. Every decision, allowed or blocked, is hash-chained into a log whose latest hash is written on-chain, so the operator can't quietly rewrite history. The dashboard has a button that tampers with a record so you can watch verification catch it.</p>
+    <p class="k r"><span class="n">06</span>Computer vision · PyTorch</p>
+    <h2 class="r">Ayur-Ai</h2>
+    <p class="lead r">Photograph a medicinal leaf and learn which plant it is, fully offline.</p>
+    <p class="b r">A fine-tuned ResNet18 tells apart 30 Ayurvedic species from the Mendeley Medicinal Leaf Dataset, then a TF-IDF search over a herb knowledge base looks up uses by plant or by symptom. No LLM and no API keys. Near-duplicate photos of the same leaf are grouped so none lands in both training and test.</p>
     <dl class="st r">
-      <div><dt>10 s</dt><dd>to verify the whole log yourself</dd></div>
-      <div><dt>402 → 200</dt><dd>request, pay, retry, served</dd></div>
-      <div><dt>2</dt><dd>live paid APIs behind it</dd></div>
+      <div><dt>98.6%</dt><dd>accuracy, 5-fold cross-validated</dd></div>
+      <div><dt>0.985</dt><dd>macro F1</dd></div>
+      <div><dt>2 min</dt><dd>to train on an RTX 3050 6 GB</dd></div>
     </dl>
-    <p class="cv r"><span>Scope</span>Testnet USDC only.</p>
-    <p class="ln r"><a href="https://github.com/Jitheswar/agent-spend-policy-engine">Source</a></p>
+    <p class="cv r"><span>Unstable</span>A single split scored anywhere from 0.87 to 1.00 depending on the seed, so the headline number is cross-validated. For learning, not medical advice.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/Ayur-Ai">Source</a></p>
+  </div>
+</section>
+
+<section class="s" id="jithubrowser" data-name="JithuBrowser">
+  <div class="c">
+    <p class="k r"><span class="n">07</span>Privacy · Chromium, C++</p>
+    <h2 class="r">JithuBrowser</h2>
+    <p class="lead r">A browser where pages can't watch what you do.</p>
+    <p class="b r">23 patches on official Chromium. Sites can't see tab switches, window focus, what you searched for in the page, your typing rhythm or your GPU name. Chrome-only sites and Web Store extensions keep working.</p>
+    <dl class="st r">
+      <div><dt>35 / 35</dt><dd>privacy tests passed on Linux</dd></div>
+      <div><dt>31</dt><dd>of those fail on stock Chrome</dd></div>
+      <div><dt>5</dt><dd>distros with verified installs</dd></div>
+    </dl>
+    <p class="cv r"><span>Not yet</span>The Windows installer is cross-compiled and has never run on real Windows.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/JithuBrowser">Source</a><a href="https://github.com/Jitheswar/JithuBrowser/releases">Releases</a></p>
+  </div>
+</section>
+
+<section class="s" id="nexcc" data-name="NexCC">
+  <div class="c">
+    <p class="k r"><span class="n">08</span>Compiler · JavaScript · with N. Rithvik Sai</p>
+    <h2 class="r">NexCC</h2>
+    <p class="lead r">An optimizing compiler where no stage is hidden.</p>
+    <p class="b r">A C-subset compiler you can watch work: regex to minimized DFA, LL(1) and four LR-family parser tables, SSA with φ placement, constant propagation, value numbering and loop-invariant code motion, then graph-coloring register allocation down to RV32IM. The bytecode VM tracks use-after-free and steps backwards.</p>
+    <dl class="st r">
+      <div><dt>5</dt><dd>optimizer passes, each with a diff you can scrub</dd></div>
+      <div><dt>RV32IM</dt><dd>RISC-V backend, assembly and binary</dd></div>
+      <div><dt>17</dt><dd>end-to-end tests</dd></div>
+    </dl>
+    <p class="cv r"><span>Scope</span>It compiles a bounded subset of C, not C.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/nexcc">Source</a></p>
+  </div>
+</section>
+
+<section class="s" id="craftie" data-name="Craftie">
+  <div class="c">
+    <p class="k r"><span class="n">09</span>LLM agent · TypeScript</p>
+    <h2 class="r">Craftie</h2>
+    <p class="lead r">An AI coworker that joins your Minecraft world as a second player.</p>
+    <p class="b r">Ask in chat for a house, twenty iron or a set of armor and it plans the whole chain itself: which tool comes first, where to mine, what to smelt. Between jobs it follows you, defends you, recovers your items when you die, and remembers what you did together across sessions.</p>
+    <dl class="st r">
+      <div><dt>4</dt><dd>Crafties can split one build between them</dd></div>
+      <div><dt>2</dt><dd>schematic formats it builds from</dd></div>
+      <div><dt>0</dt><dd>of your own blocks broken while getting unstuck</dd></div>
+    </dl>
+    <p class="cv r"><span>Scope</span>Built and tested on Linux. A fan project, not affiliated with Mojang or Microsoft.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/craftie">Source</a></p>
   </div>
 </section>
 
 <section class="s" id="upstream" data-name="Open source">
   <div class="c">
-    <p class="k r"><span class="n">08</span>Open source</p>
+    <p class="k r"><span class="n">10</span>Open source</p>
     <h2 class="r">Upstream</h2>
     <p class="lead r">Small fixes in other people's large codebases.</p>
     <ul class="up r">
       <li><a href="https://github.com/zephyrproject-rtos/zephyr/pull/123434"><b>Zephyr RTOS</b><span>DNS resolver rejected valid 63-octet labels (RFC 1035). Fix and test.</span><i class="ok">merged</i></a></li>
       <li><a href="https://github.com/zephyrproject-rtos/zephyr/pull/123198"><b>Zephyr RTOS</b><span>Link failure when the host compiler enables the stack protector by default.</span><i class="ok">merged</i></a></li>
+      <li><a href="https://github.com/leanprover-community/riemann-hypothesis/pulls?q=is%3Apr+author%3AJitheswar+is%3Amerged"><b>Lean</b><span>riemann-hypothesis: 7 PRs on shorter proofs and faster CI caching.</span><i class="ok">merged</i></a></li>
+      <li><a href="https://github.com/boykopovar/AnyPS5/pull/23745"><b>AnyPS5</b><span>Test fix for device-limit skips. I also test its PRs on Intel ANV and an RTX 3050.</span><i class="ok">merged</i></a></li>
       <li><a href="https://github.com/omacom/omarchy/pull/17323"><b>Omarchy</b><span>Dell G15 5530 touchpad never bound at boot.</span><i>open</i></a></li>
-      <li><a href="https://github.com/omacom/omarchy/pull/17324"><b>Omarchy</b><span>Shell tests ran the installed commands instead of the checkout's.</span><i>open</i></a></li>
+      <li><a href="https://github.com/omacom/omarchy/pull/19389"><b>Omarchy</b><span>Check OMARCHY_PATH before an update prunes the cache and takes a snapshot.</span><i>open</i></a></li>
       <li><a href="https://github.com/Zagitta/gpu-unlock/pull/327"><b>gpu-unlock</b><span>Support for the laptop RTX 3050 6 GB.</span><i>open</i></a></li>
     </ul>
+    <p class="ln r"><a href="https://github.com/omacom/omarchy/pulls?q=is%3Apr+author%3AJitheswar">All my Omarchy PRs</a><a href="https://github.com/Jitheswar/sadie-my-love">Sadie My Love theme</a><a href="https://github.com/Jitheswar/chrysos-heirs">Chrysos Heirs theme</a></p>
   </div>
 </section>
 
 <section class="s end" id="contact" data-name="Contact">
   <div class="c">
-    <p class="k r"><span class="n">09</span>Contact</p>
+    <p class="k r"><span class="n">11</span>Contact</p>
     <h2 class="r">Check my work.</h2>
     <p class="b r">If a number here doesn't reproduce, I want to know. I'm also open to internships and research work in ML and systems.</p>
     <p class="big r"><a href="mailto:jitheswaredu@gmail.com">jitheswaredu@gmail.com</a></p>
@@ -180,6 +215,6 @@
 
 </main>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>

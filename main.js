@@ -118,25 +118,20 @@
         mx(ab(H(x + 0.1, y + 0.5) - 0.32) - 0.16, ab(z) - 0.17, y + 0.5)),
       a: (x, y) => y < -0.47 && x < -0.2,
     },
-    { // browser: an eye, struck through
-      rot: [0.08, -0.38],
-      d: (x, y, z) => {
-        const lens = mx(H(x, y - 0.85) - 1.25, H(x, y + 0.85) - 1.25);
-        const eye = mx(mn(ab(lens + 0.08) - 0.065, H(x, y) - 0.2), ab(z) - 0.12);
-        return mn(eye, box((x + y) * 0.7071, (x - y) * 0.7071, z, 0, 0, 0, 0.98, 0.055, 0.19));
-      },
-      a: (x, y, z) => box((x + y) * 0.7071, (x - y) * 0.7071, z, 0, 0, 0, 0.98, 0.055, 0.19) < 0.03,
+    { // VIspot: a controller, d-pad lit
+      rot: [0.32, -0.36],
+      d: (x, y, z) => mn(box(x, y, z, 0, 0.16, 0, 0.44, 0.22, 0.15),
+        cap(x, y, z, -0.4, 0.12, 0, -0.64, -0.42, 0, 0.19), cap(x, y, z, 0.4, 0.12, 0, 0.64, -0.42, 0, 0.19),
+        box(x, y, z, -0.3, 0.17, 0.17, 0.15, 0.05, 0.05), box(x, y, z, -0.3, 0.17, 0.17, 0.05, 0.15, 0.05),
+        H(x - 0.3, y - 0.29, z - 0.15) - 0.065, H(x - 0.3, y - 0.05, z - 0.15) - 0.065,
+        H(x - 0.18, y - 0.17, z - 0.15) - 0.065, H(x - 0.42, y - 0.17, z - 0.15) - 0.065),
+      a: (x, y, z) => z > 0.1 && mn(box(x, y, z, -0.3, 0.17, 0.17, 0.16, 0.06, 0.08), box(x, y, z, -0.3, 0.17, 0.17, 0.06, 0.16, 0.08)) < 0.01,
     },
-    { // compiler: a syntax tree with one path lit
-      rot: [0.1, -0.42],
-      d: (x, y, z) => treeD(x, y, z, false),
-      a: (x, y, z) => treeD(x, y, z, true) < 0.025,
-    },
-    { // craftie: something it built
-      rot: [0.36, 0.66],
-      d: (x, y, z) => mn(box(x, y, z, 0, -0.38, 0, 0.62, 0.36, 0.48),
-        mx((ab(x) * 0.78 + y - 0.56) / 1.27, ab(z) - 0.58, -0.02 - y), box(x, y, z, 0.36, 0.44, -0.15, 0.08, 0.22, 0.08)),
-      a: (x, y, z) => z > 0.42 && ab(x) < 0.14 && y < -0.28,
+    { // Agora: an onion, cut open, with you hidden in the middle
+      rot: [0.34, 0.7],
+      d: (x, y, z) => mn(mx(mn(ab(H(x, y, z) - 0.86), ab(H(x, y, z) - 0.6), ab(H(x, y, z) - 0.34)) - 0.03, mn(x, z)),
+        H(x, y, z) - 0.15),
+      a: (x, y, z) => H(x, y, z) < 0.22,
     },
     { // knee MRI: a volume in slices, one finding
       rot: [0.18, 0.72],
@@ -161,14 +156,37 @@
       },
       a: (x, y, z) => H(y, z) < 0.085,
     },
-    { // audit log: a hash chain
-      rot: [0.3, -0.34],
+    { // Ayur-Ai: a leaf, veins lit
+      rot: [0.22, -0.5],
       d: (x, y, z) => {
-        let d = 9;
-        for (let k = 0; k < 5; k++) { const c = (k - 2) * 0.37; d = mn(d, k % 2 ? tor(x - c, z, y, 0.25, 0.07) : tor(x - c, y, z, 0.25, 0.07)); }
-        return d;
+        const lens = mx(H(x - 0.52, y) - 1.02, H(x + 0.52, y) - 1.02);
+        return mn(mx(lens, ab(z) - 0.035), cap(x, y, z, 0, -1.1, 0, 0, -0.8, 0, 0.035));
       },
-      a: (x) => ab(x) < 0.33,
+      a: (x, y, z) => {
+        let d = cap(x, y, z, 0, -1.1, 0, 0, 0.8, 0, 0.02);
+        for (let k = -2; k <= 1; k++) d = mn(d, cap(ab(x), y, z, 0, k * 0.28, 0, 0.36, k * 0.28 + 0.26, 0, 0.012));
+        return d < 0.012;
+      },
+    },
+    { // browser: an eye, struck through
+      rot: [0.08, -0.38],
+      d: (x, y, z) => {
+        const lens = mx(H(x, y - 0.85) - 1.25, H(x, y + 0.85) - 1.25);
+        const eye = mx(mn(ab(lens + 0.08) - 0.065, H(x, y) - 0.2), ab(z) - 0.12);
+        return mn(eye, box((x + y) * 0.7071, (x - y) * 0.7071, z, 0, 0, 0, 0.98, 0.055, 0.19));
+      },
+      a: (x, y, z) => box((x + y) * 0.7071, (x - y) * 0.7071, z, 0, 0, 0, 0.98, 0.055, 0.19) < 0.03,
+    },
+    { // compiler: a syntax tree with one path lit
+      rot: [0.1, -0.42],
+      d: (x, y, z) => treeD(x, y, z, false),
+      a: (x, y, z) => treeD(x, y, z, true) < 0.025,
+    },
+    { // craftie: something it built
+      rot: [0.36, 0.66],
+      d: (x, y, z) => mn(box(x, y, z, 0, -0.38, 0, 0.62, 0.36, 0.48),
+        mx((ab(x) * 0.78 + y - 0.56) / 1.27, ab(z) - 0.58, -0.02 - y), box(x, y, z, 0.36, 0.44, -0.15, 0.08, 0.22, 0.08)),
+      a: (x, y, z) => z > 0.42 && ab(x) < 0.14 && y < -0.28,
     },
     { // upstream: one pin on someone else's chip
       rot: [0.92, 0.5],
