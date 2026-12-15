@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jitheswar · ML and systems</title>
-<meta name="description" content="Jitheswar builds ML and systems with results someone else can check: an Xbox Series game running natively on Linux, anonymous communities over Tor, a Kaggle silver medal in knee MRI, and merged fixes in Zephyr RTOS.">
+<meta name="description" content="Jitheswar builds ML and systems with results someone else can check: a sandboxed terminal coding agent, anonymous communities over Tor, a Kaggle silver medal in knee MRI, and merged fixes in Zephyr RTOS.">
 <meta property="og:title" content="Jitheswar · ML and systems">
-<meta property="og:description" content="Results someone else can check. Game ports, anonymous communities, compilers and models, with the numbers and the failures written down.">
+<meta property="og:description" content="Results someone else can check. Coding agents, anonymous communities, compilers and models, with the numbers and the failures written down.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#efefec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
@@ -35,24 +35,24 @@
   <div class="c">
     <p class="k r">Hyderabad, India · B.Tech CSE, KL University, class of 2028</p>
     <h1 class="r">ML and systems, with results someone else can check.</h1>
-    <p class="b r">I port games to Linux, build anonymous communities, patch browsers and train models. Each project here links to its source, its numbers, and the notes on what didn't work.</p>
+    <p class="b r">I build coding agents and anonymous communities, patch browsers and train models. Each project here links to its source, its numbers, and the notes on what didn't work.</p>
     <p class="cue r"><span class="arrow" aria-hidden="true"></span>Nine projects, then upstream work · drag the model to turn it</p>
   </div>
 </section>
 
-<section class="s" id="vispot" data-name="VIspot">
+<section class="s" id="airlock" data-name="Airlock">
   <div class="c">
-    <p class="k r"><span class="n">01</span>Game porting · Rust, Vulkan</p>
-    <h2 class="r">VIspot</h2>
-    <p class="lead r">An Xbox Series game running natively on Linux, with no CPU emulation.</p>
-    <p class="b r">The Xbox Series CPU is x86-64, so the game's own code runs as it is. VIspot supplies what a PC lacks: its own Xbox system libraries for memory, DirectStorage, input and audio, D3D12 to Vulkan through vkd3d-proton, and its own translator from RDNA2 GPU code to SPIR-V. It runs offline against a read-only, legally dumped copy of a game I own.</p>
+    <p class="k r"><span class="n">01</span>Developer tools · Rust</p>
+    <h2 class="r">Airlock</h2>
+    <p class="lead r">A terminal coding agent that keeps the model inside a sandbox.</p>
+    <p class="b r">The model gets one tool: code that runs in an isolated QuickJS runtime. File access is confined to the workspace, secrets are redacted from logs, and Git snapshots let you rewind what it changed. It works with a ChatGPT, Claude or Gemini subscription, or with your own API keys.</p>
     <dl class="st r">
-      <div><dt>30 fps</dt><dd>boot, intro and menus with a correct picture</dd></div>
-      <div><dt>1st</dt><dd>story cutscene reached on an RTX 3050 laptop</dd></div>
-      <div><dt>0</dt><dd>game files in the repository</dd></div>
+      <div><dt>1</dt><dd>sandboxed tool for reads, edits, search and shell</dd></div>
+      <div><dt>3</dt><dd>subscriptions supported, plus API keys</dd></div>
+      <div><dt>5</dt><dd>prebuilt targets across Linux, macOS and Windows</dd></div>
     </dl>
-    <p class="cv r"><span>Not yet</span>Not playable. The first cutscene stalls the GPU in most runs and renders dark while some shaders are untranslated, and the open world hasn't been reached.</p>
-    <p class="ln r"><a href="https://github.com/Jitheswar/VIspot">Source</a></p>
+    <p class="cv r"><span>Limit</span>Offline shell commands are only confined by Bubblewrap on Linux. On macOS and Windows they need your own container or explicit full access.</p>
+    <p class="ln r"><a href="https://github.com/Jitheswar/airlock">Source</a><a href="https://github.com/Jitheswar/airlock/releases">Releases</a></p>
   </div>
 </section>
 
@@ -208,13 +208,13 @@
     <h2 class="r">Check my work.</h2>
     <p class="b r">If a number here doesn't reproduce, I want to know. I'm also open to internships and research work in ML and systems.</p>
     <p class="big r"><a href="mailto:jitheswaredu@gmail.com">jitheswaredu@gmail.com</a></p>
-    <p class="ln r"><a href="https://github.com/Jitheswar">GitHub</a><a href="https://linkedin.com/in/jitheswar">LinkedIn</a><a href="https://leetcode.com/u/Jitheswar/">LeetCode</a></p>
+    <p class="ln r"><a href="https://github.com/Jitheswar">GitHub</a><a href="https://linkedin.com/in/jitheswar-chilukuri">LinkedIn</a><a href="https://leetcode.com/u/Jitheswar/">LeetCode</a></p>
     <p class="fine r">Hand-written HTML, CSS and WebGL. No framework, no tracking.</p>
   </div>
 </section>
 
 </main>
 
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
